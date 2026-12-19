@@ -80,3 +80,32 @@ back). Alternatively `git revert` on `main` and let CI redeploy.
 - [ ] Forms deliver to the business inbox
 - [ ] Lighthouse on `/`, `/services/home-loans`, `/services/first-home-buyers` — targets: Perf ≥ 90, A11y ≥ 95, BP ≥ 95, SEO ≥ 95
 - [ ] securityheaders.com grade A or better
+
+## Google Analytics
+
+Live from 19 December 2026. The Google tag ID sits in `src/data/site.ts`
+at `analytics.googleTagId`; set it to `null` to switch tracking off.
+
+What is tracked: page views, `generate_lead` (enquiry form sent),
+`phone_click` and `email_click`. In Google Analytics, open Admin, Events,
+and mark `generate_lead` as a key event once it first appears.
+
+The script lives in `src/components/seo/Analytics.astro` and matches the
+snippet Google issues (`gtm.js`, no `gtag('config')` line). The allowed
+Google hosts are in the CSP in `public/_headers`, and the Privacy Policy's
+analytics paragraph shows the Google Analytics wording while the ID is set.
+
+## Domain setup (checked 19 December 2026)
+
+- `www.influxfinancial.com.au` is the official address. It is the only
+  custom domain on the Cloudflare Pages project, and every canonical tag,
+  the sitemap and robots.txt use it (`site.url` in `src/data/site.ts` and
+  `site` in `astro.config.mjs`).
+- DNS for the domain is at GoDaddy, not Cloudflare. `www` is a CNAME to
+  `influx-financial.pages.dev`. Email is Microsoft 365: never touch the MX
+  or TXT records.
+- The bare address `influxfinancial.com.au` is handled by GoDaddy domain
+  forwarding. It must be set to forward to
+  `https://www.influxfinancial.com.au` as Permanent (301), forward only,
+  no masking. With masking on, only the home page loads and every other
+  address returns 404.

@@ -13,8 +13,9 @@
 #    pragmatic choice. The site is fully static and reflects no user
 #    input into pages, so the XSS surface this opens is minimal.
 #  - challenges.cloudflare.com is allowed for Turnstile.
-#  - If analytics is added later, extend script-src/connect-src and
-#    document the domain here.
+#  - Google Analytics 4: googletagmanager.com serves the tag, and the
+#    google-analytics.com / analytics.google.com hosts receive the hits.
+#    The tag only loads when site.analytics.googleTagId is set.
 # ============================================================
 
 /*
@@ -23,7 +24,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com https://formspree.io; frame-src https://challenges.cloudflare.com https://www.google.com https://maps.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://formspree.io
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://challenges.cloudflare.com https://www.google.com https://maps.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://formspree.io
 
 # Immutable fingerprinted assets
 /_astro/*

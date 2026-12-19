@@ -2,6 +2,7 @@
 import '@/styles/global.css';
 import SEOHead from '@/components/seo/SEOHead.astro';
 import StructuredData from '@/components/seo/StructuredData.astro';
+import Analytics from '@/components/seo/Analytics.astro';
 import AnnouncementBar from '@/components/layout/AnnouncementBar.astro';
 import Footer from '@/components/layout/Footer.astro';
 import Header from '@/components/navigation/Header';
@@ -41,7 +42,10 @@ const path = Astro.url.pathname;
       noindex={noindex}
     />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <StructuredData schema={[organizationSchema(), websiteSchema(), ...localBusinessSchemas(), ...schema]} />
+    <StructuredData
+      schema={[organizationSchema(), websiteSchema(), ...localBusinessSchemas(), ...schema]}
+    />
+    {site.analytics.googleTagId && <Analytics id={site.analytics.googleTagId} />}
     <script is:inline>
       // Mark JS availability so scroll-reveal styles only apply when
       // the observer below will actually run.

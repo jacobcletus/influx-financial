@@ -1,0 +1,34 @@
+---
+/**
+ * Google tag (Google Analytics). Rendered by BaseLayout only when
+ * site.analytics.googleTagId is set, so no tracking code ships without
+ * an ID. This mirrors the install snippet Google issues (gtm.js, no
+ * gtag('config') line: the tag is configured in Google's own screens).
+ * Events sent: page views (automatic), generate_lead (enquiry form,
+ * fired from EnquiryForm.tsx), phone_click and email_click.
+ * The CSP in public/_headers allows the Google hosts this needs.
+ */
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${id}`}></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  // gtag needs the real `arguments` object, not an array.
+  window.gtag = function () {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer.push(arguments);
+  };
+  window.gtag('js', new Date());
+  // Count taps on phone numbers and email links as events.
+  document.addEventListener('click', function (e) {
+    const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (href.indexOf('tel:') === 0) window.gtag('event', 'phone_click');
+    else if (href.indexOf('mailto:') === 0) window.gtag('event', 'email_click');
+  });
+</script>

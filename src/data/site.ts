@@ -14,7 +14,7 @@ export const site = {
   name: 'Influx Financial',
   legalName: 'Influx Group Pty Ltd',
   tagline: 'Making first homes happen',
-  url: 'https://influxfinancial.com.au',
+  url: 'https://www.influxfinancial.com.au',
   description:
     'Influx Financial is a Melbourne-based mortgage broking, lending and accounting business helping Australians compare home loans from a wide panel of lenders.',
 
@@ -162,6 +162,13 @@ export const site = {
   },
 
   analytics: {
+    /**
+     * Google tag ID from the install snippet Google Analytics gives you
+     * (the value after `gtm.js?id=`). Created 19 Dec 2026 for the
+     * "Influx Financial" Analytics account. Set to null to switch all
+     * tracking off site-wide (see docs/DEPLOYMENT.md).
+     */
+    googleTagId: 'GTM-K5PNKFNT' as string | null,
     // [OWNER TO CONFIRM: analytics platform]. Cloudflare Web Analytics
     // is the lightest option; add its token via PUBLIC_ANALYTICS_ID.
     searchConsoleVerification: null as string | null, // [OWNER TO CONFIRM: Google Search Console verification token]

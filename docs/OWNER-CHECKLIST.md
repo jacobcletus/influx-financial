@@ -53,6 +53,8 @@ guessed** — several items are regulatory requirements.
 ## Technical
 
 21. **Google Search Console verification token** → `src/data/site.ts`.
-22. **Analytics platform choice** → `.env.example` / `_headers` CSP note.
+22. **Google Analytics 4 measurement ID** (`G-...`) → `src/data/site.ts`
+    (`analytics.googleTagId`). Tracking code is built in and stays off until
+    this is set. Steps in docs/DEPLOYMENT.md.
 23. **Turnstile keys** and **email delivery (Resend) keys** → Cloudflare
     Pages environment variables (see docs/DEPLOYMENT.md).

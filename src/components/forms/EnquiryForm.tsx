@@ -139,6 +139,14 @@ export default function EnquiryForm({ variant, turnstileSiteKey }: EnquiryFormPr
         throw new Error(body?.errors?.[0]?.message ?? 'Something went wrong sending your enquiry.');
       }
       setStatus('success');
+      // Report the enquiry to Google Analytics when it is switched on.
+      (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.(
+        'event',
+        'generate_lead',
+        {
+          form_variant: variant,
+        }
+      );
     } catch (err) {
       setStatus('error');
       setServerError(

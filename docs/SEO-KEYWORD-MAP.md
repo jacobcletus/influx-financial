@@ -73,6 +73,20 @@ same query.
 | `/contact` | mortgage broker mickleham | mortgage broker craigieburn, influx financial contact | Local / Transactional |
 | `/case-studies` | mortgage broker client stories | melbourne mortgage broker reviews | Informational — thin until real case studies are approved and published; do not target competitively until then |
 
+### Local area pages (added December 2026)
+
+| Page | Primary keyword | Supporting terms | Intent |
+|---|---|---|---|
+| `/mortgage-broker-mickleham` | mortgage broker mickleham | home loans mickleham, house and land finance mickleham | Local / Transactional |
+| `/mortgage-broker-craigieburn` | mortgage broker craigieburn | home loans craigieburn, first home buyer craigieburn | Local / Transactional |
+
+Copy lives in `src/data/suburbs.ts`; layout in
+`src/components/sections/SuburbLanding.astro`. These two pages now own the
+"mortgage broker <suburb>" searches, so `/contact` goes back to being a
+branded contact page and links to the Mickleham page. To add another suburb,
+add an entry to `suburbs.ts` and a two-line page file. Only add a suburb
+when there is something true and specific to say about it.
+
 ### Legal & utility (no keyword target — indexed for trust/compliance, not rankings)
 
 `/privacy-policy`, `/terms`, `/disclaimer`, `/404`.

@@ -15,7 +15,8 @@ const pages = [];
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) walk(p);
-    else if (name.endsWith('.html')) pages.push(p);
+    // Google Search Console verification files are not real pages.
+    else if (name.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(name)) pages.push(p);
   }
 })(DIST);
 

@@ -38,6 +38,8 @@ Node lives at `~/.local/node22/bin` on the owner's Mac — prepend to PATH:
 
 - Business details/contacts/stats/announcement: `src/data/site.ts`
 - Navigation: `src/data/navigation.ts`
+- Local area pages (Mickleham, Craigieburn): `src/data/suburbs.ts`
+- Google Analytics: `analytics.googleTagId` in `src/data/site.ts` (off while null)
 - Service page copy: `src/data/services/*.yaml`
 - Team, FAQs, testimonials: `src/data/{team,faqs,testimonials}/*.yaml`
 - Articles / case studies: `src/content/{articles,case-studies}/*.md`

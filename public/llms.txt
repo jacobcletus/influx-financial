@@ -13,41 +13,48 @@
 
 ## Services
 
-- [Home loans](https://influxfinancial.com.au/services/home-loans)
-- [First home buyers](https://influxfinancial.com.au/services/first-home-buyers)
-- [Refinancing](https://influxfinancial.com.au/services/refinancing)
-- [Investment loans](https://influxfinancial.com.au/services/investment-loans)
-- [Construction loans](https://influxfinancial.com.au/services/construction-loans)
-- [Commercial loans](https://influxfinancial.com.au/services/commercial-loans)
-- [Asset finance](https://influxfinancial.com.au/services/asset-finance)
-- [Vehicle finance](https://influxfinancial.com.au/services/vehicle-finance)
-- [Self-employed loans](https://influxfinancial.com.au/services/self-employed-loans)
-- [Debt consolidation](https://influxfinancial.com.au/services/debt-consolidation)
-- [Accounting & tax](https://influxfinancial.com.au/services/accounting-tax)
+- [Home loans](https://www.influxfinancial.com.au/services/home-loans)
+- [First home buyers](https://www.influxfinancial.com.au/services/first-home-buyers)
+- [Refinancing](https://www.influxfinancial.com.au/services/refinancing)
+- [Investment loans](https://www.influxfinancial.com.au/services/investment-loans)
+- [Construction loans](https://www.influxfinancial.com.au/services/construction-loans)
+- [Commercial loans](https://www.influxfinancial.com.au/services/commercial-loans)
+- [Asset finance](https://www.influxfinancial.com.au/services/asset-finance)
+- [Vehicle finance](https://www.influxfinancial.com.au/services/vehicle-finance)
+- [Self-employed loans](https://www.influxfinancial.com.au/services/self-employed-loans)
+- [Debt consolidation](https://www.influxfinancial.com.au/services/debt-consolidation)
+- [Accounting & tax](https://www.influxfinancial.com.au/services/accounting-tax)
 
 ## Helpful guides
 
-- [How much deposit do you really need?](https://influxfinancial.com.au/resources/how-much-deposit-do-you-need)
-- [Fixed vs variable home loans](https://influxfinancial.com.au/resources/fixed-vs-variable-home-loans)
-- [Pre-approval explained](https://influxfinancial.com.au/resources/what-is-pre-approval)
-- [Home loan documents checklist](https://influxfinancial.com.au/resources/home-loan-documents-checklist)
-- [What does refinancing actually cost?](https://influxfinancial.com.au/resources/what-does-refinancing-cost)
-- [Offset accounts explained](https://influxfinancial.com.au/resources/offset-accounts-explained)
-- [Tax time for property owners](https://influxfinancial.com.au/resources/tax-time-for-property-owners)
+- [How much deposit do you really need?](https://www.influxfinancial.com.au/resources/how-much-deposit-do-you-need)
+- [Fixed vs variable home loans](https://www.influxfinancial.com.au/resources/fixed-vs-variable-home-loans)
+- [Pre-approval explained](https://www.influxfinancial.com.au/resources/what-is-pre-approval)
+- [Home loan documents checklist](https://www.influxfinancial.com.au/resources/home-loan-documents-checklist)
+- [What does refinancing actually cost?](https://www.influxfinancial.com.au/resources/what-does-refinancing-cost)
+- [Offset accounts explained](https://www.influxfinancial.com.au/resources/offset-accounts-explained)
+- [Tax time for property owners](https://www.influxfinancial.com.au/resources/tax-time-for-property-owners)
+- [First home buyer guide, Craigieburn](https://www.influxfinancial.com.au/resources/first-home-buyer-guide-craigieburn)
+- [House-and-land finance, Melbourne's north](https://www.influxfinancial.com.au/resources/house-and-land-finance-melbourne-north)
+
+## Local areas
+
+- [Mortgage broker in Mickleham](https://www.influxfinancial.com.au/mortgage-broker-mickleham)
+- [Mortgage broker for Craigieburn](https://www.influxfinancial.com.au/mortgage-broker-craigieburn)
 
 ## Tools & key pages
 
-- [Home loan calculators](https://influxfinancial.com.au/calculators)
-- [How it works](https://influxfinancial.com.au/how-it-works)
-- [Why Influx](https://influxfinancial.com.au/why-influx)
-- [Meet the team](https://influxfinancial.com.au/team)
-- [FAQ](https://influxfinancial.com.au/faq)
-- [Book a free consultation](https://influxfinancial.com.au/book-consultation)
-- [Contact](https://influxfinancial.com.au/contact)
+- [Home loan calculators](https://www.influxfinancial.com.au/calculators)
+- [How it works](https://www.influxfinancial.com.au/how-it-works)
+- [Why Influx](https://www.influxfinancial.com.au/why-influx)
+- [Meet the team](https://www.influxfinancial.com.au/team)
+- [FAQ](https://www.influxfinancial.com.au/faq)
+- [Book a free consultation](https://www.influxfinancial.com.au/book-consultation)
+- [Contact](https://www.influxfinancial.com.au/contact)
 
 ## Contact
 
-- **Website:** https://influxfinancial.com.au
+- **Website:** https://www.influxfinancial.com.au
 - **Email:** jose@influxfinancial.com.au
 - **Address:** Suite 195, Level 3/21 Cityside Drive, Mickleham VIC 3064
 - **Service area:** Melbourne's northern suburbs and across Victoria; remote appointments Australia-wide.

@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://influxfinancial.com.au',
+  site: 'https://www.influxfinancial.com.au',
   output: 'static',
   trailingSlash: 'never',
   integrations: [
