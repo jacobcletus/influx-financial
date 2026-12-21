@@ -10,10 +10,9 @@ import { site } from '@/data/site';
   path="/privacy-policy"
   lastUpdated={new Date('2026-12-21')}
 >
-      <p><strong>Influx Financial</strong> Last updated: [DATE OF PUBLICATION]</p>
-      <p>Influx Group Pty Ltd (ABN 91 683 134 367), trading as Influx Financial ("Influx", "we", "us" or "our"), is committed to protecting your privacy. This policy explains how we collect, use, hold and disclose personal information, and how you can access or correct your information or make a complaint.</p>
+      <p>{site.legalName} (ABN {site.regulatory.abn}), trading as {site.name} ("Influx", "we", "us" or "our"), is committed to protecting your privacy. This policy explains how we collect, use, hold and disclose personal information, and how you can access or correct your information or make a complaint.</p>
       <p>We handle personal information in accordance with the <em>Privacy Act 1988</em> (Cth) and the Australian Privacy Principles (APPs). This policy applies to our website influxfinancial.com.au and to the mortgage broking, lending and related services we provide.</p>
-      <p>Jose Poly is an authorised credit representative (credit representative number 566032) of Australian Finance Group Ltd (Australian Credit Licence 389087).</p>
+      <p>{site.regulatory.creditRepName} is an authorised credit representative (credit representative number {site.regulatory.creditRepNumber}) of {site.regulatory.aclHolder} (Australian Credit Licence {site.regulatory.acl}).</p>
       <h2>1. What personal information means</h2>
       <p>Personal information is information or an opinion about an identified individual, or an individual who is reasonably identifiable. Sensitive information includes information such as health information, and information about racial or ethnic origin, religious beliefs, political opinions or criminal record. It is given extra protection under the Privacy Act.</p>
       <h2>2. The kinds of personal information we collect and hold</h2>
@@ -65,7 +64,7 @@ import { site } from '@/data/site';
       <p>We may disclose your personal information to:</p>
       <ul>
         <li>lenders and their agents, mortgage insurers and valuers, to assess and process your application</li>
-        <li>our aggregator, Australian Finance Group (AFG)</li>
+        <li>our aggregator, {site.regulatory.aggregator}</li>
         <li>credit reporting bodies, where you authorise us to obtain credit information</li>
         <li>insurers, where relevant to your application</li>
         <li>OneHQ Accounting, where you engage them for accounting or tax services [OWNER TO CONFIRM]</li>
@@ -101,7 +100,7 @@ import { site } from '@/data/site';
       <p><strong>Decisions about your credit assistance are made by our brokers, and lending decisions are made by lenders.</strong></p>
       <h2>11. Cookies, analytics and third-party services</h2>
       <p>Our website uses Google Analytics, loaded through Google Tag Manager, to understand how visitors use the website. This includes which pages are viewed, how people found us, and actions such as submitting an enquiry form or tapping a phone number or email link. Google Analytics uses cookies and collects information such as device type and approximate location.</p>
-      <p>[OWNER TO CONFIRM: whether Google's automatic user-provided data collection is active. See reviewer note 2.]</p>
+      <p>[OWNER TO CONFIRM: whether Google's automatic user-provided data collection is active.]</p>
       <p>Our contact page includes an embedded Google Map, which is loaded from Google.</p>
       <p>We do not use tracking cookies for advertising. [OWNER TO CONFIRM: that no advertising tags, such as a Meta Pixel, are added through Google Tag Manager.]</p>
       <p>You can block or delete cookies in your browser settings. Blocking cookies may affect how some parts of the website work.</p>
@@ -118,8 +117,8 @@ import { site } from '@/data/site';
       <p>If you are not satisfied with our response, you may be able to take your complaint to the Australian Financial Complaints Authority (AFCA). [OWNER TO CONFIRM: AFCA membership and member number.]</p>
       <p>You can also complain to the Office of the Australian Information Commissioner (OAIC):</p>
       <ul>
-        <li>Website: oaic.gov.au</li>
-        <li>Phone: 1300 363 992</li>
+        <li>Website: <a href="https://www.oaic.gov.au" rel="noopener">oaic.gov.au</a></li>
+        <li>Phone: <a href="tel:1300363992">1300 363 992</a></li>
         <li>Post: GPO Box 5288, Sydney NSW 2001</li>
       </ul>
       <p>The OAIC generally expects you to complain to us first and give us a reasonable time to respond.</p>
@@ -127,5 +126,11 @@ import { site } from '@/data/site';
       <p>We may update this policy from time to time. The current version will always be available on our website, with the date it was last updated. You can ask us for a copy of this policy in a particular form, and we will take reasonable steps to provide it.</p>
       <h2>15. Contact us</h2>
       <p>For privacy questions, access or correction requests, or complaints, contact:</p>
-      <p><strong>Influx Group Pty Ltd (trading as Influx Financial)</strong> [OWNER TO CONFIRM: privacy contact name or position title] Email: jose@influxfinancial.com.au Phone: 0488 705 689 Post: Suite 195, Level 3/21 Cityside Drive, Mickleham VIC 3064</p>
+      <p><strong>{site.legalName} (trading as {site.name})</strong></p>
+      <p>[OWNER TO CONFIRM: privacy contact name or position title]</p>
+      <ul>
+        <li>Email: <a href={site.contact.emailHref}>{site.contact.email}</a></li>
+        <li>Phone: <a href={site.contact.phoneHref}>{site.contact.phone}</a></li>
+        <li>Post: {site.contact.address}</li>
+      </ul>
 </LegalLayout>
