@@ -1,0 +1,173 @@
+---
+/**
+ * Jose Poly profile page. Facts only: everything here comes from
+ * src/data/team/jose-poly.yaml and src/data/site.ts. Do not add
+ * qualifications, years of experience or loan volumes unless the owner
+ * supplies them. Add his personal profile URLs to `profiles` below
+ * (LinkedIn, AFG or MFAA listing) once supplied: they feed sameAs.
+ */
+import { getEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/navigation/Breadcrumbs.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import ConsultationCTA from '@/components/sections/ConsultationCTA.astro';
+import { site } from '@/data/site';
+import { breadcrumbSchema } from '@/utils/schema';
+import { suburbPages, featuredSuburbs, northHub } from '@/data/suburbs';
+
+const jose = await getEntry('team', 'jose-poly');
+if (!jose) throw new Error('team/jose-poly.yaml is missing');
+const office = site.offices[0];
+const reg = site.regulatory;
+const path = '/jose-poly';
+const title = 'Jose Poly, Mortgage Broker | Influx Financial';
+const description =
+  'Jose Poly is a Director and Mortgage Broker at Influx Financial in Mickleham, and a finalist for Best New Broker at the AFG Broker Awards 2026.';
+const crumbs = [
+  { name: 'Team', href: '/team' },
+  { name: 'Jose Poly', href: path },
+];
+const awards = site.awards.map(
+  (a) => `${a.result}, ${a.name} ${a.year}: ${a.category} (${a.recipient})`
+);
+const podcastUrl = 'https://www.youtube.com/@influxfinancialau';
+
+/** Jose's own public profiles. [OWNER TO CONFIRM: LinkedIn and broker-directory URLs] */
+const profiles: string[] = [];
+
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${site.url}${path}#person`,
+  name: jose.data.name,
+  jobTitle: jose.data.role,
+  image: `${site.url}${jose.data.image}`,
+  url: `${site.url}${path}`,
+  description,
+  worksFor: { '@id': `${site.url}/#organization` },
+  workLocation: { '@id': `${site.url}/#office-${office.id}` },
+  award: site.awards.filter((a) => a.recipient === jose.data.name).map((a) => `${a.result} — ${a.name} ${a.year}: ${a.category}`),
+  knowsAbout: ['Home loans', 'First home buyer finance', 'Refinancing', 'Investment lending', 'Construction loans'],
+  ...(profiles.length ? { sameAs: profiles } : {}),
+};
+---
+
+<BaseLayout title={title} description={description} schema={[breadcrumbSchema(crumbs), personLd]}>
+  <section class="bg-texture bg-mist-50">
+    <div class="container-site py-14 sm:py-16">
+      <Breadcrumbs items={crumbs} class="mb-8 text-ink-500" />
+      <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,360px)_1fr]">
+        <div class="overflow-hidden rounded-3xl border border-line-100 bg-mist-100 shadow-card">
+          <img
+            src={jose.data.image}
+            alt={jose.data.imageAlt}
+            width="400"
+            height="400"
+            loading="eager"
+            class="aspect-square w-full object-cover"
+          />
+        </div>
+        <div>
+          <h1 class="text-3xl sm:text-4xl lg:text-[2.75rem]">Jose Poly, mortgage broker</h1>
+          <p class="mt-2 text-lg font-semibold text-pine-700">
+            {jose.data.role}, {site.name}
+          </p>
+          <p class="mt-5 max-w-2xl text-lg leading-relaxed text-ink-700">{jose.data.bio}</p>
+          <ul class="mt-5 flex flex-wrap gap-2">
+            {
+              jose.data.focus.map((f) => (
+                <li class="rounded-full bg-white px-3.5 py-1.5 text-[0.82rem] font-semibold text-pine-800">
+                  {f}
+                </li>
+              ))
+            }
+          </ul>
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <Button href="/book-consultation" variant="primary">Book a Free Consultation</Button>
+            <a
+              href={office.phoneHref}
+              class="inline-flex items-center gap-2 px-2 py-2 font-semibold text-pine-800 transition-colors hover:text-pine-950"
+            >
+              <Icon name="phone" size={17} />
+              {office.phone}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white">
+    <div class="container-site grid gap-12 py-16 sm:py-20 lg:grid-cols-2">
+      <div data-reveal>
+        <h2 class="text-[1.6rem] font-extrabold sm:text-[1.9rem]">Recognition</h2>
+        <ul class="mt-5 space-y-3 text-lg text-ink-700">
+          {
+            awards.map((a) => (
+              <li class="flex items-start gap-3">
+                <Icon name="check" size={18} class="mt-1.5 shrink-0 text-pine-700" />
+                {a}
+              </li>
+            ))
+          }
+        </ul>
+
+        <h2 class="mt-12 text-[1.6rem] font-extrabold sm:text-[1.9rem]">Licensing</h2>
+        <p class="mt-5 text-lg leading-relaxed text-ink-700">
+          {reg.creditRepName} is an Authorised Credit Representative (No. {reg.creditRepNumber}) of
+          {reg.aclHolder}, Australian Credit Licence {reg.acl}. Influx Financial is a member of the
+          {reg.aggregator} network, which is how Jose has access to more than 70 lenders.
+        </p>
+      </div>
+
+      <div data-reveal>
+        <h2 class="text-[1.6rem] font-extrabold sm:text-[1.9rem]">Where Jose works</h2>
+        <p class="mt-5 text-lg leading-relaxed text-ink-700">
+          Jose is based at {office.address}, {office.suburb}, and works with clients across
+          Melbourne’s northern suburbs in person, and Australia-wide by phone and video.
+        </p>
+        <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+          {
+            featuredSuburbs.map((key) => (
+              <li>
+                <a
+                  href={`/${suburbPages[key].slug}`}
+                  class="group flex items-center justify-between gap-3 rounded-xl border border-line-100 bg-mist-50 px-5 py-3.5 transition-colors hover:border-sage-300"
+                >
+                  <span class="font-semibold text-ink-950">{suburbPages[key].suburb}</span>
+                  <Icon name="arrow-right" size={16} class="shrink-0 text-pine-700" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-4 text-[0.95rem] text-ink-600">
+          <a href={`/${northHub.slug}`} class="font-semibold text-pine-800 underline underline-offset-4"
+            >All northern suburbs</a
+          > · <a
+            href="/malayalee-mortgage-broker"
+            class="font-semibold text-pine-800 underline underline-offset-4"
+            >Malayalee mortgage broker</a
+          >
+        </p>
+
+        <h2 class="mt-12 text-[1.6rem] font-extrabold sm:text-[1.9rem]">Podcast and guides</h2>
+        <p class="mt-5 text-lg leading-relaxed text-ink-700">
+          Jose hosts the Influx podcast, talking with people who work in property and finance in
+          Melbourne’s north. You can <a
+            href={podcastUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-pine-800 underline underline-offset-4">watch it on YouTube</a
+          >, or read the plain-English <a
+            href="/resources"
+            class="font-semibold text-pine-800 underline underline-offset-4">home loan guides</a
+          > on this site.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <ConsultationCTA />
+</BaseLayout>

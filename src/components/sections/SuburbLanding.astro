@@ -1,10 +1,14 @@
 ---
 /**
- * Local area landing page body, shared by /mortgage-broker-mickleham
- * /mortgage-broker-craigieburn and /mortgage-broker-kalkallo-donnybrook.
+ * Local area landing page body, shared by every /mortgage-broker-<suburb>
+ * page via the dynamic route src/pages/mortgage-broker-[suburb].astro.
  * Copy lives in src/data/suburbs.ts.
+ *
+ * Reviews: only testimonials with approved: true are ever rendered, and
+ * a review tagged with this suburb is preferred. If none exist the whole
+ * block is omitted — never fill it with generic or invented quotes.
  */
-import { getEntry } from 'astro:content';
+import { getEntry, getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/navigation/Breadcrumbs.astro';
 import Button from '@/components/ui/Button.astro';
@@ -12,8 +16,8 @@ import Icon from '@/components/ui/Icon.astro';
 import FAQAccordion from '@/components/ui/FAQAccordion.astro';
 import ConsultationCTA from '@/components/sections/ConsultationCTA.astro';
 import { site, generalAdviceDisclaimer } from '@/data/site';
-import { breadcrumbSchema, faqSchema } from '@/utils/schema';
-import { suburbPages, type SuburbPage } from '@/data/suburbs';
+import { breadcrumbSchema, faqSchema, suburbServiceSchema } from '@/utils/schema';
+import { suburbPages, northHub, type SuburbPage } from '@/data/suburbs';
 
 interface Props {
   page: SuburbPage;
@@ -21,7 +25,10 @@ interface Props {
 const { page } = Astro.props;
 
 const office = site.offices[0];
-const crumbs = [{ name: page.heading, href: `/${page.slug}` }];
+const crumbs = [
+  { name: "Melbourne's northern suburbs", href: `/${northHub.slug}` },
+  { name: page.suburb, href: `/${page.slug}` },
+];
 
 const services = (await Promise.all(page.services.map((id) => getEntry('services', id)))).filter(
   (s) => s != null
@@ -31,13 +38,27 @@ const articles = (await Promise.all(page.articles.map((id) => getEntry('articles
   .filter((a) => !a.data.draft);
 
 const lenders = site.stats.find((s) => s.label.includes('lenders'));
-const otherAreas = Object.values(suburbPages).filter((p) => p.slug !== page.slug);
+const neighbours = page.neighbours.map((key) => suburbPages[key]).filter((p) => p != null);
+
+// Approved reviews only. Prefer ones tagged with this suburb.
+const approved = (await getCollection('testimonials')).filter((t) => t.data.approved);
+const reviews = approved.filter((t) => t.data.suburb === page.suburb).slice(0, 3);
+
+const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(page.mapQuery)}&z=13&output=embed`;
 ---
 
 <BaseLayout
   title={page.title}
   description={page.description}
-  schema={[breadcrumbSchema(crumbs), faqSchema(page.faqs)]}
+  schema={[
+    breadcrumbSchema(crumbs),
+    faqSchema(page.faqs),
+    suburbServiceSchema({
+      suburb: page.suburb,
+      url: `${site.url}/${page.slug}`,
+      description: page.description,
+    }),
+  ]}
 >
   <section class="bg-glow-dark on-dark bg-pine-950">
     <div class="container-site py-16 sm:py-20 lg:py-24">
@@ -108,7 +129,87 @@ const otherAreas = Object.values(suburbPages).filter((p) => p.slug !== page.slug
     </div>
   </section>
 
+  <!-- Local knowledge: estates, landmarks and the map -->
   <section class="bg-white">
+    <div class="container-site py-20 sm:py-24">
+      <div class="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-start">
+        <div data-reveal>
+          <h2 class="text-[2rem] font-extrabold sm:text-[2.4rem]">Around {page.suburb}</h2>
+          <p class="mt-4 text-ink-600">
+            {page.suburb} sits within {page.council}. These are the estates and places that come up
+            most often with clients here.
+          </p>
+
+          <h3
+            class="mt-10 text-[0.82rem] font-semibold uppercase tracking-[0.1em] text-pine-700"
+          >
+            Estates
+          </h3>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {
+              page.estates.map((e) => (
+                <li class="rounded-full border border-line-100 bg-mist-50 px-4 py-1.5 text-[0.9rem] font-medium text-ink-800">
+                  {e}
+                </li>
+              ))
+            }
+          </ul>
+
+          <h3
+            class="mt-8 text-[0.82rem] font-semibold uppercase tracking-[0.1em] text-pine-700"
+          >
+            Local landmarks
+          </h3>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {
+              page.landmarks.map((l) => (
+                <li class="rounded-full border border-line-100 bg-mist-50 px-4 py-1.5 text-[0.9rem] font-medium text-ink-800">
+                  {l}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div
+          class="overflow-hidden rounded-[1.5rem] border border-line-100 shadow-card"
+          data-reveal
+        >
+          <iframe
+            src={mapSrc}
+            title={`Map of ${page.suburb}, Victoria`}
+            width="100%"
+            height="420"
+            style="border:0; display:block;"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+
+      <!-- Suburb-specific financing note -->
+      <div
+        class="mt-16 max-w-3xl rounded-[1.5rem] border-l-4 border-gold-400 bg-mist-50 p-7 sm:p-9"
+        data-reveal
+      >
+        <h2 class="text-[1.4rem] font-extrabold sm:text-[1.6rem]">{page.brokerNote.heading}</h2>
+        <p class="mt-4 text-lg leading-relaxed text-ink-700">{page.brokerNote.body}</p>
+        <div class="mt-7 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+          <Button href="/book-consultation" variant="primary">
+            Talk it through with a broker
+          </Button>
+          <a
+            href={office.phoneHref}
+            class="inline-flex items-center gap-2 px-2 py-2 font-semibold text-pine-800 transition-colors hover:text-pine-950"
+          >
+            <Icon name="phone" size={17} />
+            {office.phone}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-texture bg-mist-50">
     <div class="container-site py-20 sm:py-24">
       <h2 class="text-[2rem] font-extrabold sm:text-[2.4rem]" data-reveal>
         How we help in {page.suburb}
@@ -155,26 +256,92 @@ const otherAreas = Object.values(suburbPages).filter((p) => p.slug !== page.slug
     </div>
   </section>
 
+  {
+    reviews.length > 0 && (
+      <section class="bg-white">
+        <div class="container-site py-20 sm:py-24">
+          <h2 class="text-[2rem] font-extrabold sm:text-[2.4rem]" data-reveal>
+            {page.suburb} clients
+          </h2>
+          <div class="mt-10 grid gap-6 md:grid-cols-3">
+            {reviews.map((t, i) => (
+              <figure
+                class="flex flex-col rounded-2xl border border-line-100 bg-mist-50 p-7"
+                data-reveal
+                style={`--reveal-delay: ${i * 80}ms`}
+              >
+                <div class="mb-4 flex gap-1 text-gold-400" aria-hidden="true">
+                  {Array.from({ length: 5 }).map(() => (
+                    <Icon name="star" size={16} />
+                  ))}
+                </div>
+                <blockquote class="flex-1 text-[0.98rem] leading-relaxed text-ink-700">
+                  “{t.data.quote}”
+                </blockquote>
+                <figcaption class="mt-5 border-t border-line-100 pt-4">
+                  <p class="font-bold text-ink-950">{t.data.name}</p>
+                  {t.data.context && <p class="text-[0.85rem] text-ink-500">{t.data.context}</p>}
+                  {t.data.source && (
+                    <p class="mt-0.5 text-[0.78rem] font-medium text-pine-700">
+                      via {t.data.source}
+                    </p>
+                  )}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   <section class="bg-texture bg-mist-50">
     <div class="container-site py-20 sm:py-24">
       <div class="mx-auto max-w-3xl">
         <h2 class="text-[2rem] font-extrabold sm:text-[2.4rem]" data-reveal>Common questions</h2>
         <FAQAccordion items={page.faqs} class="mt-8" />
-        <p class="mt-8 text-[0.95rem] text-ink-600">
-          Also serving{' '}
-          {
-            otherAreas.map((p) => (
-              <a
-                href={`/${p.slug}`}
-                class="font-semibold text-pine-800 underline underline-offset-4"
-              >
-                {p.suburb}
-              </a>
-            ))
-          }{' '}
-          and Melbourne's northern suburbs.
-        </p>
-        <p class="mt-6 text-[0.8rem] leading-relaxed text-ink-500">{generalAdviceDisclaimer}</p>
+
+        <!-- Nearby suburbs: two or three neighbours, then the hub. -->
+        <nav
+          class="mt-12 border-t border-line-100 pt-8"
+          aria-label={`Other suburbs near ${page.suburb}`}
+          data-reveal
+        >
+          <h2 class="text-[0.82rem] font-semibold uppercase tracking-[0.1em] text-pine-700">
+            Nearby
+          </h2>
+          <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+            {
+              neighbours.map((n) => (
+                <li>
+                  <a
+                    href={`/${n.slug}`}
+                    class="group flex items-center justify-between gap-3 rounded-xl border border-line-100 bg-white px-5 py-4 transition-colors hover:border-sage-300"
+                  >
+                    <span class="font-semibold text-ink-950">Mortgage broker {n.suburb}</span>
+                    <Icon
+                      name="arrow-right"
+                      size={16}
+                      class="shrink-0 text-pine-700 transition-transform group-hover:translate-x-1"
+                    />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-5 text-[0.95rem] text-ink-600">
+            We work right across the northern growth corridor —{' '}
+            <a
+              href={`/${northHub.slug}`}
+              class="font-semibold text-pine-800 underline underline-offset-4"
+            >
+              see every suburb we cover
+            </a>
+            .
+          </p>
+        </nav>
+
+        <p class="mt-8 text-[0.8rem] leading-relaxed text-ink-500">{generalAdviceDisclaimer}</p>
       </div>
     </div>
   </section>

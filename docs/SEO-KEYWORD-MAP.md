@@ -78,14 +78,38 @@ same query.
 | Page | Primary keyword | Supporting terms | Intent |
 |---|---|---|---|
 | `/mortgage-broker-mickleham` | mortgage broker mickleham | home loans mickleham, house and land finance mickleham | Local / Transactional |
-| `/mortgage-broker-craigieburn` | mortgage broker craigieburn | home loans craigieburn, first home buyer craigieburn | Local / Transactional |
+| `/mortgage-broker-craigieburn` | mortgage broker craigieburn | refinance craigieburn, home loans craigieburn, first home buyer craigieburn | Local / Transactional |
+| `/mortgage-broker-kalkallo` | mortgage broker kalkallo | cloverton home loan, construction loan kalkallo, untitled land finance | Local / Transactional |
+| `/mortgage-broker-donnybrook` | mortgage broker donnybrook | olivine house and land finance, off the plan valuation, home loans donnybrook | Local / Transactional |
+| `/mortgage-broker-northern-suburbs-melbourne` | mortgage broker melbourne northern suburbs | mortgage broker north melbourne suburbs, broker near craigieburn | Local hub / Transactional |
 
 Copy lives in `src/data/suburbs.ts`; layout in
 `src/components/sections/SuburbLanding.astro`. These two pages now own the
 "mortgage broker <suburb>" searches, so `/contact` goes back to being a
 branded contact page and links to the Mickleham page. To add another suburb,
-add an entry to `suburbs.ts` and a two-line page file. Only add a suburb
-when there is something true and specific to say about it.
+add an entry to `suburbs.ts` and its key to `suburbOrder` — the dynamic
+route `src/pages/mortgage-broker-[suburb].astro` builds the page. Only add
+a suburb when there is something true and specific to say about it.
+
+Rules that keep these pages ranking (Dec 2026):
+- Each suburb owns ONE angle no other page uses (Craigieburn = refinancing
+  and established stock; Kalkallo = untitled land and sunset dates;
+  Donnybrook = off-the-plan valuations and the station; Mickleham = the
+  office). Never reuse a paragraph or FAQ answer between suburbs.
+- Suburb links live in three places only: the hub page, the homepage
+  "local areas" band, and each page's two or three `neighbours`. The
+  footer carries one link to the hub, never a list of suburbs.
+- Reviews on a suburb page come from testimonials tagged `suburb:` and
+  `approved: true`. Never invented.
+- All 12 suburb pages were written 24 Dec 2026. Angles in use, one per
+  suburb: Roxburgh Park = long-held loans and equity; Greenvale =
+  self-employed and large blocks; Wollert = turnkey and townhouses;
+  Beveridge = site costs; Epping = shift and healthcare income; Wallan =
+  acreage and zoning; Doreen = upgraders and bridging; Mernda = low
+  deposit and family guarantee.
+- `/malayalee-mortgage-broker` (primary: malayalee mortgage broker;
+  supporting: malayali mortgage broker, malayalam home loan australia) is
+  national, not local. `/jose-poly` targets the branded name search.
 
 ### Legal & utility (no keyword target — indexed for trust/compliance, not rankings)
 

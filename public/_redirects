@@ -42,3 +42,13 @@
 /terms-of-use           /terms            301
 /privacy/               /privacy-policy   301
 /privacy                /privacy-policy   301
+
+# Combined suburb page split into two (Dec 2026). Kalkallo is the
+# closer match for the old page's search traffic.
+/mortgage-broker-kalkallo-donnybrook/  /mortgage-broker-kalkallo  301
+/mortgage-broker-kalkallo-donnybrook   /mortgage-broker-kalkallo  301
+
+# NOTE: the non-www -> www redirect cannot live in this file. Cloudflare
+# Pages does not support domain-level redirects in _redirects, and the
+# bare domain never reaches Cloudflare anyway: it is GoDaddy domain
+# forwarding (see "Domain setup" in docs/DEPLOYMENT.md).

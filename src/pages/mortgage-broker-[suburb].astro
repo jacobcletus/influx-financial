@@ -1,0 +1,20 @@
+---
+/**
+ * Every /mortgage-broker-<suburb> page is generated from this one route.
+ * To add a suburb, add an entry to src/data/suburbs.ts and list its key
+ * in `suburbOrder` — no new file is needed here.
+ */
+import SuburbLanding from '@/components/sections/SuburbLanding.astro';
+import { suburbPages, suburbOrder } from '@/data/suburbs';
+
+export function getStaticPaths() {
+  return suburbOrder.map((key) => ({
+    params: { suburb: key },
+    props: { page: suburbPages[key] },
+  }));
+}
+
+const { page } = Astro.props;
+---
+
+<SuburbLanding page={page} />

@@ -96,6 +96,37 @@ export function serviceSchema(input: { name: string; description: string; url: s
   };
 }
 
+/**
+ * Service node for a local area page: "mortgage broker" offered in one
+ * named suburb, by the organisation, from the Mickleham office. This is
+ * what ties a suburb page to the Google Business Profile entity.
+ */
+export function suburbServiceSchema(input: {
+  suburb: string;
+  url: string;
+  description: string;
+}): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `Mortgage broker ${input.suburb}`,
+    serviceType: 'Mortgage broker',
+    description: input.description,
+    url: input.url,
+    provider: { '@id': `${site.url}/#office-${site.offices[0].id}` },
+    areaServed: {
+      '@type': 'Place',
+      name: `${input.suburb}, Victoria`,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: input.suburb,
+        addressRegion: 'VIC',
+        addressCountry: 'AU',
+      },
+    },
+  };
+}
+
 export function breadcrumbSchema(items: Array<{ name: string; href: string }>): JsonLd {
   return {
     '@context': 'https://schema.org',

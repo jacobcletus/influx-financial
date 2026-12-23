@@ -1,0 +1,241 @@
+---
+/**
+ * Malayalee / Malayali mortgage broker page. National intent: aimed at
+ * Malayali families anywhere in Australia, not only Melbourne's north.
+ *
+ * Every statement about Jose (that he is Malayali and speaks Malayalam)
+ * must be confirmed by the owner before this page is published. The
+ * Malayalam phrases should be proofread by a native speaker.
+ * Lending notes are general and deliberately carry no thresholds.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/navigation/Breadcrumbs.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import FAQAccordion from '@/components/ui/FAQAccordion.astro';
+import ConsultationCTA from '@/components/sections/ConsultationCTA.astro';
+import { site, generalAdviceDisclaimer } from '@/data/site';
+import { breadcrumbSchema, faqSchema } from '@/utils/schema';
+
+const office = site.offices[0];
+const path = '/malayalee-mortgage-broker';
+const title = 'Malayalee Mortgage Broker Australia | Influx Financial';
+const description =
+  'Malayalee mortgage broker Jose Poly helps Malayali families across Australia with home loans, in Malayalam or English. 70+ lenders compared. Book a free consultation.';
+const crumbs = [{ name: 'Malayalee mortgage broker', href: path }];
+const lenders = site.stats.find((s) => s.label.includes('lenders'));
+
+const situations = [
+  {
+    heading: 'Nurses and healthcare workers',
+    body: 'A large share of a nurse’s pay can be shift penalties, overtime and allowances, and lenders do not agree on how much of that to count. Some accept all of it for healthcare workers and some discount it. Some lenders also reduce or waive lenders mortgage insurance for eligible healthcare professionals. We check current policy for your role before relying on either.',
+  },
+  {
+    heading: 'Buying on a temporary visa',
+    body: 'Temporary residents can often still buy a home, but the rules are different from those for citizens and permanent residents. You may need foreign investment approval, some states charge additional duty for foreign purchasers, and lenders usually want a larger deposit. These rules change, so we confirm what applies to your visa and state before you make an offer.',
+  },
+  {
+    heading: 'Help with the deposit from family in Kerala',
+    body: 'Money from parents or family overseas can be used towards a deposit, but a lender will want to see where it came from. Expect to provide a signed gift letter and bank statements showing the transfer, and some lenders want the funds to have been in your Australian account for a period. Sorting the paperwork early avoids a delay at approval.',
+  },
+  {
+    heading: 'Sending money home',
+    body: 'If you regularly support parents or family back home, a lender treats that as an ongoing living expense. It is better to declare it up front and choose a lender whose assessment still works than to have it found in your statements halfway through an application.',
+  },
+  {
+    heading: 'New to Australia or new in the job',
+    body: 'A short work history here, a probation period or a recent change of employer does not rule you out. Lenders have different minimum periods and some are more flexible for people in the same profession they worked in overseas.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Is there a Malayalee mortgage broker in Australia?',
+    answer:
+      'Yes. Jose Poly, Director and Mortgage Broker at Influx Financial, is Malayali and works with Malayali families across Australia. The office is in Mickleham, in Melbourne’s north, and appointments are available by phone and video anywhere in the country.',
+  },
+  {
+    question: 'Can I talk to you in Malayalam?',
+    answer:
+      'Yes. You can talk your situation through with Jose in Malayalam or in English, whichever is easier. Loan documents and lender correspondence are in English, and we explain anything that is unclear before you sign.',
+  },
+  {
+    question: 'I do not live in Melbourne. Can you still help?',
+    answer:
+      'Yes. We arrange home loans for clients in every state and territory. Appointments are by phone or video and applications are signed and lodged electronically, so you do not need to visit the office.',
+  },
+  {
+    question: 'How much does it cost to use a mortgage broker?',
+    answer:
+      'For most residential home loans, our broking service is provided at no direct cost to you. We are paid a commission by the lender you choose once your loan settles. Commissions and how we are paid are disclosed to you in writing before you apply.',
+  },
+  {
+    question: 'Can I buy a home in Australia on a temporary visa?',
+    answer:
+      'Often, yes, but with conditions. You may need foreign investment approval, there can be additional duty depending on the state, and lenders usually ask for a larger deposit than they would from a permanent resident. We confirm what applies to your visa before you commit to a property.',
+  },
+  {
+    question: 'Can my parents overseas help with my deposit?',
+    answer:
+      'Yes, gifted funds from family can be used. The lender will want a gift letter confirming the money does not have to be repaid, and evidence of the transfer. Some lenders also want to see part of the deposit saved by you.',
+  },
+];
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Malayalee mortgage broker',
+  alternateName: 'Malayali mortgage broker',
+  serviceType: 'Mortgage broker',
+  description,
+  url: `${site.url}${path}`,
+  provider: { '@id': `${site.url}/#organization` },
+  areaServed: { '@type': 'Country', name: 'Australia' },
+  availableLanguage: ['English', 'Malayalam'],
+};
+---
+
+<BaseLayout title={title} description={description} schema={[breadcrumbSchema(crumbs), faqSchema(faqs), serviceLd]}>
+  <section class="bg-glow-dark on-dark bg-pine-950">
+    <div class="container-site py-16 sm:py-20 lg:py-24">
+      <Breadcrumbs items={crumbs} class="mb-8 text-sage-300" />
+      <p class="mb-4 text-lg font-semibold text-gold-400" lang="ml">നമസ്കാരം</p>
+      <h1
+        class="max-w-3xl text-[2.2rem] font-extrabold uppercase leading-[1.02] tracking-[-0.02em] text-white sm:text-5xl lg:text-[3.2rem]"
+      >
+        Malayalee mortgage broker in Australia
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-sage-200">
+        Jose Poly is a Malayali mortgage broker who helps Malayali families across Australia buy,
+        build and refinance. Talk it through in Malayalam or English, and we compare home loans
+        from more than 70 lenders for you.
+      </p>
+      <div class="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+        <Button href="/book-consultation" variant="gold" size="lg">
+          Book a Free Consultation
+        </Button>
+        <a
+          href={office.phoneHref}
+          class="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-white/10"
+        >
+          <Icon name="phone" size={18} />
+          {office.phone}
+        </a>
+      </div>
+      <p
+        class="mt-8 max-w-2xl border-t border-white/15 pt-6 text-[0.9rem] font-medium text-sage-200"
+      >
+        {lenders && `${lenders.value}${lenders.suffix} ${lenders.label}. `}
+        Finalist, AFG Broker Awards 2026. Phone and video appointments Australia-wide.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-texture bg-mist-50">
+    <div class="container-site grid gap-12 py-20 sm:py-24 lg:grid-cols-[1.4fr_1fr]">
+      <div class="max-w-2xl" data-reveal>
+        <h2 class="text-[2rem] font-extrabold sm:text-[2.4rem]">
+          A home loan explained in your own language
+        </h2>
+        <p class="mt-5 text-lg leading-relaxed text-ink-600">
+          <span lang="ml">സ്വന്തമായി ഒരു വീട്</span>, a home of your own, is the biggest financial
+          decision most families make. It is easier to make well when you can ask every question
+          in the language you think in, and when the person answering understands how your family
+          actually works: who is helping with the deposit, who you support back home, and what
+          you are planning for.
+        </p>
+        <p class="mt-5 text-lg leading-relaxed text-ink-600">
+          <a href="/jose-poly" class="font-semibold text-pine-800 underline underline-offset-4"
+            >Jose Poly</a
+          > is a Director and Mortgage Broker at Influx Financial and a finalist for Best New Broker
+          at the AFG Broker Awards 2026. He works with first home buyers, upgraders and investors,
+          and manages each application himself from the first conversation to settlement.
+        </p>
+        <p class="mt-5 text-lg leading-relaxed text-ink-600">
+          Our office is in Mickleham, in Melbourne’s north, but most of our Malayali clients are
+          not local. We work with families in Sydney, Brisbane, Perth, Adelaide and regional towns
+          by phone and video, and everything is signed electronically.
+          <span lang="ml">മലയാളത്തിൽ സംസാരിക്കാം.</span>
+        </p>
+      </div>
+      <address
+        class="self-start rounded-[1.5rem] border border-line-100 bg-white p-7 not-italic shadow-card sm:p-8"
+        data-reveal
+      >
+        <p class="text-xl font-extrabold text-ink-950">Talk to Jose</p>
+        <a
+          href={office.phoneHref}
+          class="mt-4 flex items-center gap-3 font-semibold text-ink-950 transition-colors hover:text-pine-700"
+        >
+          <Icon name="phone" size={19} class="shrink-0 text-pine-700" />
+          {office.phone}
+        </a>
+        <p class="mt-3 flex items-start gap-3 text-ink-700">
+          <Icon name="map" size={19} class="mt-0.5 shrink-0 text-pine-700" />
+          <span>
+            {office.address}
+            <br />
+            {office.suburb}
+          </span>
+        </p>
+        <p class="mt-5 border-t border-line-100 pt-5 text-[0.95rem] text-ink-600">
+          Malayalam or English. Evening and weekend appointments can usually be arranged.
+        </p>
+      </address>
+    </div>
+  </section>
+
+  <section class="bg-white">
+    <div class="container-site py-20 sm:py-24">
+      <div class="max-w-3xl" data-reveal>
+        <h2 class="text-[2rem] font-extrabold sm:text-[2.4rem]">
+          Situations we help Malayali families with most
+        </h2>
+        <p class="mt-5 text-lg leading-relaxed text-ink-600">
+          These come up again and again, and each one changes which lender is the right fit.
+        </p>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        {
+          situations.map((s, i) => (
+            <div
+              class="rounded-[1.25rem] border border-line-100 bg-mist-50 p-7"
+              data-reveal
+              style={`--reveal-delay: ${i * 60}ms`}
+            >
+              <h3 class="text-[1.2rem] font-extrabold text-ink-950">{s.heading}</h3>
+              <p class="mt-3 leading-relaxed text-ink-700">{s.body}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="mt-12 flex flex-col items-start gap-4 sm:flex-row sm:items-center" data-reveal>
+        <Button href="/book-consultation" variant="primary">Talk it through with Jose</Button>
+        <p class="text-[0.95rem] text-ink-600">
+          More on <a
+            href="/services/first-home-buyers"
+            class="font-semibold text-pine-800 underline underline-offset-4">first home loans</a
+          >, <a
+            href="/services/refinancing"
+            class="font-semibold text-pine-800 underline underline-offset-4">refinancing</a
+          > and <a
+            href="/how-it-works"
+            class="font-semibold text-pine-800 underline underline-offset-4">how the process works</a
+          >.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-texture bg-mist-50">
+    <div class="container-site py-20 sm:py-24">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-[2rem] font-extrabold sm:text-[2.4rem]" data-reveal>Common questions</h2>
+        <FAQAccordion items={faqs} class="mt-8" />
+        <p class="mt-8 text-[0.8rem] leading-relaxed text-ink-500">{generalAdviceDisclaimer}</p>
+      </div>
+    </div>
+  </section>
+
+  <ConsultationCTA />
+</BaseLayout>

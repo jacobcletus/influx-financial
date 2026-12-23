@@ -69,6 +69,12 @@ const testimonials = defineCollection({
     name: z.string(),
     context: z.string().optional(),
     source: z.string().optional(),
+    /**
+     * Suburb this client bought or refinanced in, e.g. "Craigieburn".
+     * When set, the review is shown on that suburb's local page as well
+     * as the general testimonials section. Optional.
+     */
+    suburb: z.string().optional(),
     /** Only testimonials the owner has verified and approved are shown. */
     approved: z.boolean().default(false),
   }),

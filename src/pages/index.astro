@@ -13,6 +13,7 @@ import ConsultationCTA from '@/components/sections/ConsultationCTA.astro';
 import FAQAccordion from '@/components/ui/FAQAccordion.astro';
 import AwardBadges from '@/components/ui/AwardBadges.astro';
 import { site } from '@/data/site';
+import { suburbPages, featuredSuburbs, northHub } from '@/data/suburbs';
 import { faqSchema } from '@/utils/schema';
 
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
@@ -495,6 +496,58 @@ const whyPoints = [
           )
         }
       </div>
+    </div>
+  </section>
+
+  <!-- ============ LOCAL AREAS ============ -->
+  <section class="bg-white">
+    <div class="container-site border-t border-line-100 py-16 sm:py-20">
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:items-center" data-reveal>
+        <div>
+          <h2 class="text-[1.7rem] font-extrabold sm:text-[2rem]">
+            Local to Melbourne's northern suburbs
+          </h2>
+          <p class="mt-4 text-lg leading-relaxed text-ink-600">
+            Our office is in Mickleham, and most of our clients live within a short drive of it.
+          </p>
+        </div>
+        <ul class="grid gap-3 sm:grid-cols-2">
+          {
+            featuredSuburbs.map((key) => (
+              <li>
+                <a
+                  href={`/${suburbPages[key].slug}`}
+                  class="group flex items-center justify-between gap-3 rounded-xl border border-line-100 bg-mist-50 px-5 py-4 transition-colors hover:border-sage-300"
+                >
+                  <span class="font-semibold text-ink-950">
+                    Mortgage broker {suburbPages[key].suburb}
+                  </span>
+                  <Icon
+                    name="arrow-right"
+                    size={16}
+                    class="shrink-0 text-pine-700 transition-transform group-hover:translate-x-1"
+                  />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <p class="mt-6 text-[0.95rem] text-ink-600">
+        <a
+          href={`/${northHub.slug}`}
+          class="font-semibold text-pine-800 underline underline-offset-4"
+        >
+          All 12 northern suburbs we cover
+        </a>
+        <span class="mx-2 text-ink-300">·</span>
+        <a
+          href="/malayalee-mortgage-broker"
+          class="font-semibold text-pine-800 underline underline-offset-4"
+        >
+          Malayalee mortgage broker, Australia-wide
+        </a>
+      </p>
     </div>
   </section>
 

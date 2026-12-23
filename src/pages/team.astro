@@ -72,6 +72,16 @@ const schemas = team.map((m) => {
               <h2 class="text-2xl sm:text-3xl">{member.data.name}</h2>
               <p class="mt-1 font-semibold text-pine-700">{member.data.role}</p>
               <p class="mt-5 max-w-2xl leading-relaxed text-ink-700">{stripTodo(member.data.bio)}</p>
+              {member.id === 'jose-poly' && (
+                <p class="mt-3">
+                  <a
+                    href="/jose-poly"
+                    class="font-semibold text-pine-800 underline underline-offset-4"
+                  >
+                    More about Jose Poly
+                  </a>
+                </p>
+              )}
 
               {member.data.qualifications.length > 0 && (
                 <div class="mt-5">
