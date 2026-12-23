@@ -21,11 +21,6 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   build: {
-    // Emit about.html, not about/index.html. Cloudflare Pages serves
-    // about.html at /about with no redirect; the folder form answers
-    // /about with a redirect to /about/, which made every canonical,
-    // sitemap URL and internal link point at a redirect.
-    format: 'file',
     inlineStylesheets: 'auto',
   },
 });
