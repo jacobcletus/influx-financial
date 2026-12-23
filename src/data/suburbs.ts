@@ -28,7 +28,10 @@ export interface SuburbPage {
   faqs: Array<{ question: string; answer: string }>;
 }
 
-export const suburbPages: Record<'mickleham' | 'craigieburn', SuburbPage> = {
+export const suburbPages: Record<
+  'mickleham' | 'craigieburn' | 'kalkalloDonnybrook',
+  SuburbPage
+> = {
   mickleham: {
     slug: 'mortgage-broker-mickleham',
     suburb: 'Mickleham',
@@ -120,6 +123,60 @@ export const suburbPages: Record<'mickleham' | 'craigieburn', SuburbPage> = {
       },
       {
         question: 'Do you only help clients in Craigieburn?',
+        answer:
+          "No. We work with buyers, refinancers and investors across Melbourne's northern suburbs and beyond, with phone and video appointments Australia-wide.",
+      },
+    ],
+  },
+  kalkalloDonnybrook: {
+    slug: 'mortgage-broker-kalkallo-donnybrook',
+    suburb: 'Kalkallo & Donnybrook',
+    title: 'Mortgage Broker Kalkallo & Donnybrook | Influx Financial',
+    description:
+      'Mortgage broker for Kalkallo and Donnybrook, based nearby in Mickleham. Compare home loans across 70+ lenders and book a free 30-minute consultation.',
+    heading: 'Mortgage broker for Kalkallo and Donnybrook',
+    lede: 'Kalkallo and Donnybrook sit just along the corridor from our Mickleham office. We compare home loans from more than 70 lenders and manage the paperwork from your first chat through to settlement.',
+    localHeading: 'A broker who knows the corridor',
+    localBody: [
+      `We are a short drive away at ${officeLine}, so an in-person appointment is easy to arrange. Phone and video appointments are available too if that suits you better.`,
+      'A lot of buying in these suburbs involves new builds and house and land packages. A loan for a new build is paid out in stages as the home goes up, which works differently from a loan on an established home, and some lenders handle those stages better than others. We talk through how each stage works before you sign anything.',
+      'Lenders also take different views on newer estates when it comes to valuations and acceptable security. Comparing across a panel rather than going to one bank matters more here than it does in established suburbs.',
+      'Mortgage broking and accounting sit under one roof here, so your loan and your tax position can be looked at together. That is especially useful if you are self-employed or buying an investment property.',
+    ],
+    services: [
+      'first-home-buyers',
+      'construction-loans',
+      'home-loans',
+      'refinancing',
+      'investment-loans',
+      'self-employed-loans',
+    ],
+    articles: [
+      'house-and-land-finance-melbourne-north',
+      'how-much-deposit-do-you-need',
+      'what-is-pre-approval',
+    ],
+    faqs: [
+      {
+        question: 'Do you have an office in Kalkallo or Donnybrook?',
+        answer: `Our office is nearby in Mickleham, at ${officeLine}. Call ${office.phone} to arrange a time, or book a free consultation online. We also offer phone and video appointments.`,
+      },
+      {
+        question: 'How much does it cost to use a mortgage broker in Kalkallo or Donnybrook?',
+        answer: costAnswer,
+      },
+      {
+        question: 'Can you help with a house and land package?',
+        answer:
+          'Yes. We arrange construction loans, which are released in stages as your home is built, and we stay involved until the final payment is made.',
+      },
+      {
+        question: 'Can you help first home buyers in these suburbs?',
+        answer:
+          'Yes. First home buyers are a large part of what we do. We work out what you could borrow, explain the deposit options and guide you from pre-approval through to settlement.',
+      },
+      {
+        question: 'Do you only help clients in Kalkallo and Donnybrook?',
         answer:
           "No. We work with buyers, refinancers and investors across Melbourne's northern suburbs and beyond, with phone and video appointments Australia-wide.",
       },
